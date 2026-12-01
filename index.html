@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+				<title>AI Resume Analyzer</title>
+
+				<link rel="stylesheet"
+					  href="{{ url_for('static', filename='style.css') }}">
+				</head>
+
+	<body>
+
+		<div class="container">
+
+			<h1>AI Resume Analyzer</h1>
+
+			<p>Upload your resume and compare it with a job description.</p>
+
+			<form action="/analyze" method="POST" enctype="multipart/form-data">
+
+				<label for="resume">Upload Resume (PDF)</label>
+
+				<input
+					type="file"
+					id="resume"
+					name="resume"
+					accept=".pdf"
+					required=""
+        >
+
+					<br>
+						<br>
+
+							<label for="job_description">Job Description</label>
+
+							<textarea
+								id="job_description"
+								name="job_description"
+								rows="8"
+								placeholder="Paste the job description here..."
+								required=""
+        ></textarea>
+
+							<br>
+
+								<button type="submit">
+									Analyze Resume
+								</button>
+
+							</form>
+
+		</div>
+
+		<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+	</body>
+</html>

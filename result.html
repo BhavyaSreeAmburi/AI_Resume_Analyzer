@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+
+		<meta charset="UTF-8">
+
+			<meta name="viewport"
+				  content="width=device-width, initial-scale=1.0">
+
+				<title>Resume Analysis Result</title>
+
+				<link rel="stylesheet"
+					  href="{{ url_for('static', filename='style.css') }}">
+
+				</head>
+
+	<body>
+
+		<div class="container">
+
+			<h1>AI Resume Analyzer</h1>
+
+			<h2>Resume Analysis Result</h2>
+
+			<h2>✅ Resume Analyzed Successfully</h2>
+
+			<p>
+				📄 <b>File:</b> {{ filename }}
+			</p>
+
+			<hr>
+
+				<h2>📊 Resume Score</h2>
+
+				<h1>{{ score }}%</h1>
+
+				<hr>
+
+					<h2>🛠️ Matched Skills</h2>
+
+					{% if skills %}
+
+					<p>{{ skills | join(", ") }}</p>
+
+					{% else %}
+
+					<p>No matching skills detected.</p>
+
+					{% endif %}
+
+
+					<hr>
+
+						<h2>❌ Missing Skills</h2>
+
+						{% if missing_skills %}
+
+						<p>{{ missing_skills | join(", ") }}</p>
+
+						{% else %}
+
+						<p>No missing skills 🎉</p>
+
+						{% endif %}
+
+
+						<hr>
+
+							<h2>💡 Suggestions</h2>
+
+							<ul>
+
+								{% for suggestion in suggestions %}
+
+								<li>{{ suggestion }}</li>
+
+								{% endfor %}
+
+							</ul>
+
+
+							<br>
+
+								<a href="/">🔄 Analyze Another Resume</a>
+
+							</div>
+
+	</body>
+
+</html>
